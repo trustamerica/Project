@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-display), Georgia, Cambria, "Times New Roman", serif;
+
+  /* Warm, neighborly palette */
+  --color-cream: #faf6ee;
+  --color-sand: #f3ecdd;
+  --color-ink: #33302a;
+
+  --animate-ticker: ticker-pulse 2.5s ease-in-out infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* Warm editorial headings — like the front page of a hometown paper */
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background-color: rgba(22, 101, 52, 0.18);
+}
+
+/* Bars that grow in from the left on first paint */
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-grow-x {
+  transform-origin: left center;
+  animation: grow-x 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ticker-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Thin scrollbars to match the light UI */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d6cdbd transparent;
+}
