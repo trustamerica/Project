@@ -22,11 +22,12 @@ export function Hero() {
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-600">
-              No income tax. A family doctor that&rsquo;s free at every visit.
-              And a monthly check, because the country&rsquo;s success should
-              pay <em className="not-italic font-semibold text-stone-900">you</em>{" "}
-              back. That&rsquo;s the whole idea — and the math is published
-              where anyone can check it.
+              No income tax. No payroll tax. Nothing owed by a small business
+              until it grows into a giant. Healthcare made affordable by
+              competition and honest, posted prices — and a monthly rebate so
+              you&rsquo;re <em className="not-italic font-semibold text-stone-900">never</em>{" "}
+              taxed on the necessities of life. Every number is published where
+              anyone can check it.
             </p>
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
@@ -48,9 +49,9 @@ export function Hero() {
 
             <dl className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-stone-300/70 pt-7">
               {[
-                { value: "$0", label: "taken from your paycheck" },
-                { value: "Free", label: "family doctor, every visit" },
-                { value: "Monthly", label: "dividend check, every American" },
+                { value: "$0", label: "income tax on your paycheck" },
+                { value: "$0", label: "tax until a business hits $50M" },
+                { value: "$0", label: "tax on life's necessities" },
               ].map((stat) => (
                 <div key={stat.label}>
                   <dt className="font-serif text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">

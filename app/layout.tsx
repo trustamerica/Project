@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s · Trust America Project",
   },
   description:
-    "Abolish the Income Tax. Fund the nation through equity growth. Provide universal healthcare. The American Shareholder Trust and the American Healthcare Trust — a Clean Slate plan for the United States.",
+    "Abolish the income tax and the payroll tax. Fund the nation through a minority share of big-business growth. Make health care affordable through competition and transparent prices. The American Shareholder Trust and the American Healthcare Trust — a Clean Slate plan for the United States.",
 };
 
 export default function RootLayout({

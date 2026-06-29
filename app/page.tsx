@@ -8,6 +8,7 @@ import {
 import { Hero } from "@/components/home/hero";
 import { ImpactTracker } from "@/components/home/impact-tracker";
 import { BudgetChart } from "@/components/visuals/budget-chart";
+import { FiscalSustainability } from "@/components/visuals/fiscal-sustainability";
 import { GrowthShareVisual } from "@/components/visuals/growth-share-visual";
 import { TwoDoorsVisual } from "@/components/visuals/two-doors-visual";
 import { Disclosure } from "@/components/ui/disclosure";
@@ -23,6 +24,7 @@ export default function HomePage() {
       <TwoTrusts />
       <ImpactTracker />
       <BudgetSection />
+      <FiscalSustainability />
       <PeopleStories />
       <RoadmapTeaser />
     </>
@@ -46,8 +48,8 @@ function ThreeSteps() {
     {
       icon: HandCoins,
       accent: "bg-amber-100 text-amber-700",
-      title: "The money comes back to you",
-      body: "A monthly dividend check covers the sales tax on essentials before you spend a dime. Your family doctor is free. And every dollar in and out is published.",
+      title: "The necessities of life stay untaxed",
+      body: "A monthly rebate returns the sales tax on essentials before you spend a dime — your own money back, not a handout. Everyday care comes from a private doctor you choose, and every dollar in and out is published.",
     },
   ];
 
@@ -116,10 +118,11 @@ function TwoTrusts() {
             The American Shareholder Trust
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-stone-600">
-            Instead of taxing your work, the country becomes a quiet partner in
-            big-business growth. What you already own is never touched — the
-            country only shares in the <span className="font-semibold text-stone-900">new</span>{" "}
-            growth, and pays every citizen a dividend from it.
+            Instead of taxing your work or your savings, the country becomes a
+            quiet, non-voting partner in big-business growth. What you already
+            own is never touched — Washington shares only in the{" "}
+            <span className="font-semibold text-stone-900">new</span> growth,
+            which is how it funds itself without reaching into your paycheck.
           </p>
           <GrowthShareVisual className="mt-6" />
           <Link
@@ -139,9 +142,11 @@ function TwoTrusts() {
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-stone-600">
             Health care splits into two simple doors: everyday care with a
-            family doctor — free for everyone — and major care in a market with{" "}
+            private family doctor you choose, and major care in a competitive
+            market with{" "}
             <span className="font-semibold text-stone-900">honest, posted prices</span>{" "}
-            you can compare like airline tickets.
+            you can compare like airline tickets. Private insurance still runs
+            the show — it just gets far cheaper.
           </p>
           <TwoDoorsVisual className="mt-6" />
           <Link
@@ -170,10 +175,10 @@ function BudgetSection() {
             </h2>
             <p className="mt-4 leading-relaxed text-stone-600">
               Like any household, the country has to make the numbers work. The
-              two trusts bring in $5.8 trillion a year — enough to keep
-              everything the government already does, pay for the free family
-              doctors and the monthly dividend, and still finish the year with
-              money left over.
+              two trusts bring in $5.8 trillion a year — enough to keep every
+              promise the government already makes, fund the new private-market
+              health system and the rebate, and still finish the year with money
+              left over.
             </p>
             <Disclosure title="See the exact line items" className="mt-6">
               <table className="w-full text-sm">

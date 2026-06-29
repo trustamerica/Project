@@ -1,5 +1,5 @@
 import { CheckCircle2 } from "lucide-react";
-import { ROADMAP } from "@/lib/policy-data";
+import { ROADMAP, type RoadmapPhase } from "@/lib/policy-data";
 import { PolicyIcon } from "@/components/icon";
 import { cn } from "@/lib/utils";
 
@@ -27,14 +27,18 @@ const ACCENTS = {
   },
 } as const;
 
-export function RoadmapTimeline() {
+export function RoadmapTimeline({
+  phases = ROADMAP,
+}: {
+  phases?: RoadmapPhase[];
+}) {
   return (
     <div>
       {/* Horizontal connector rail (desktop) */}
       <div className="relative hidden md:block">
         <div className="absolute left-0 right-0 top-5 h-0.5 bg-gradient-to-r from-green-600 via-sky-600 to-amber-500 opacity-30" />
         <div className="relative grid grid-cols-3 gap-6">
-          {ROADMAP.map((phase) => {
+          {phases.map((phase) => {
             const a = ACCENTS[phase.accent];
             return (
               <div key={phase.phase} className="flex flex-col items-start">
@@ -53,7 +57,7 @@ export function RoadmapTimeline() {
       </div>
 
       <div className="mt-0 grid gap-6 md:mt-6 md:grid-cols-3">
-        {ROADMAP.map((phase) => {
+        {phases.map((phase) => {
           const a = ACCENTS[phase.accent];
           return (
             <section

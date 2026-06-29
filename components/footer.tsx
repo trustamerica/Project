@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Landmark } from "lucide-react";
+import { BrandMark } from "@/components/logo";
 
 export function Footer() {
   return (
@@ -9,7 +9,7 @@ export function Footer() {
           <div className="md:col-span-2">
             <div className="flex items-center gap-2.5">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-800">
-                <Landmark className="h-4 w-4 text-cream" />
+                <BrandMark className="h-4 w-4 text-cream" />
               </span>
               <span className="font-serif text-sm font-bold text-stone-900">
                 Trust America Project

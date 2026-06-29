@@ -9,7 +9,7 @@ export function TwoDoorsVisual({ className }: { className?: string }) {
       <svg
         viewBox="0 0 440 232"
         role="img"
-        aria-label="Two doors: one for everyday care with your free family doctor, one for major care with clearly posted prices."
+        aria-label="Two doors: one for everyday care with your own private family doctor, one for major care with clearly posted prices."
         className="h-auto w-full"
       >
         {/* Door 1 — family doctor */}
@@ -61,7 +61,7 @@ export function TwoDoorsVisual({ className }: { className?: string }) {
         <div>
           <p className="text-sm font-bold text-green-900">Everyday care</p>
           <p className="mt-0.5 text-xs leading-relaxed text-stone-500">
-            Your family doctor. Free at every visit, for everyone.
+            A private family doctor you choose. No copay, no paperwork.
           </p>
         </div>
         <div>

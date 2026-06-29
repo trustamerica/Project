@@ -53,14 +53,14 @@ export function PaycheckVisual() {
         </div>
         <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-green-300 bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-900">
           <HandCoins className="h-3.5 w-3.5" />
-          Plus a monthly dividend check
+          Plus a monthly rebate on the necessities
         </div>
       </div>
 
       <p className="mt-5 text-xs leading-relaxed text-stone-500">
         Same job, same salary — no tax taken out. A sales tax applies when you
-        spend, and the monthly dividend covers it on essentials like groceries
-        and rent.
+        spend, and a monthly rebate returns it on the necessities of life like
+        groceries and rent before you ever pay it.
       </p>
     </div>
   );

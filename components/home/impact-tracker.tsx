@@ -96,9 +96,9 @@ export function ImpactTracker() {
             </p>
             <p className="mt-4 text-xs text-stone-500">
               That&rsquo;s ≈ ${Math.round(IMPACT_TRACKER.dividend.perSecond).toLocaleString()}{" "}
-              every second — a monthly check to every legal resident, sized to
-              cover the sales tax on groceries, rent, and utilities before you
-              ever spend a dime.
+              every second — the sales tax on groceries, rent, and utilities
+              rebated to every household in advance. Not welfare: your own money,
+              returned before you ever spend a dime.
             </p>
           </div>
 
@@ -135,9 +135,9 @@ export function ImpactTracker() {
             <p className="mt-4 text-xs text-stone-500">
               A permanent{" "}
               <span className="font-bold text-sky-800">${reduction} Billion</span>{" "}
-              yearly saving on the nation&rsquo;s healthcare bill — the money
-              that funds the Citizen&rsquo;s Dividend and pays down the
-              National Debt.
+              yearly saving on the nation&rsquo;s healthcare bill — won through
+              competition and transparent pricing, not rationing, and put toward
+              paying down the National Debt.
             </p>
           </div>
         </div>

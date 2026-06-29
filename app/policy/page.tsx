@@ -26,9 +26,10 @@ export default function PolicyPage() {
           Here&rsquo;s the Deal, <span className="text-green-800">in Plain English</span>
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-stone-600">
-          Two big ideas: stop taxing paychecks, and give everyone a family
-          doctor. Start with the questions below — and dig as deep as you like.
-          The full technical blueprints are always one click away.
+          Two big ideas: stop taxing work, and let competition — not
+          bureaucracy — make health care affordable. Start with the questions
+          below, and dig as deep as you like. The full technical blueprints are
+          always one click away.
         </p>
 
         {/* Jump chips */}
@@ -58,7 +59,7 @@ export default function PolicyPage() {
         pillar="AST"
         kicker="Part 1 — Money & Taxes"
         title="The American Shareholder Trust"
-        intro="Instead of taxing your work, the country becomes a quiet business partner: when big companies grow, every citizen shares the gain. Your paycheck, your home, and your savings are never touched — and a monthly dividend check makes the essentials effectively tax-free."
+        intro="Instead of taxing your work, your home, or your savings, the country becomes a quiet, non-voting partner in big-business growth — and that's how it funds itself. Your paycheck is yours to keep, every small business pays nothing until it grows into a giant, and a monthly rebate keeps the necessities of life tax-free."
         visual={<GrowthShareVisual />}
         visualCaption="The country only ever shares in new growth — what you already own stays yours."
       />
@@ -68,9 +69,9 @@ export default function PolicyPage() {
         pillar="AHT"
         kicker="Part 2 — Health Care"
         title="The American Healthcare Trust"
-        intro="Health care splits into two doors. Door one: everyday care with your own family doctor, free at every visit, for everyone. Door two: the big stuff — surgery, specialists — covered by cheaper insurance in a market where every price is posted publicly and legally binding."
+        intro="Health care splits into two doors. Door one: everyday care with a private family doctor you choose, with no copay and no paperwork. Door two: the big stuff — surgery, specialists — in a competitive private market where every price is posted publicly and legally binding, and your insurance runs the show for far less."
         visual={<TwoDoorsVisual />}
-        visualCaption="Routine care becomes free; major care gets honest price tags."
+        visualCaption="Routine care gets simple; major care gets honest price tags and real competition."
       />
 
       <BlueprintLibrary />

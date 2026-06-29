@@ -110,7 +110,7 @@ export const CORE_PARAMS = {
   dividend: {
     annualOutlay: 1.0, // $T / year — poverty-line offset
     description:
-      "A monthly direct deposit to every legal resident, calculated to fully offset the Standard Sales Tax on poverty-line necessities (food, shelter, energy). Paid in advance of consumption.",
+      "A monthly rebate that returns the sales tax paid on life's necessities — food, shelter, and energy — before you ever spend it. Not welfare and not means-tested: it is your own money, refunded, so no American is taxed on survival. The same flat rebate goes to every household, rich or poor.",
   },
   reconciliation: [
     { category: "Revenue", metric: "AST Engine A + B", amount: 5800 },
@@ -131,16 +131,16 @@ export const PILLARS: Record<
 > = {
   AST: {
     name: "The American Shareholder Trust",
-    frame: "A National Equity Endowment",
+    frame: "No Tax on Work. No Tax on Small Business.",
     description:
-      "Not a tax — a National Equity Endowment. By taking a 40% stake in growth (not existing wealth), paid in non-voting shares, the government becomes a passive partner in the nation's success. A transition from adversarial Taxpayer to cooperative Shareholder.",
+      "The end of the income tax and the payroll tax. Working Americans keep 100% of what they earn, and no small business owes a dime until it grows into a major corporation. Washington funds itself not by punishing your labor or your savings, but by holding a minority, non-voting stake in big-business growth — paid in stock, never in cash. You become an owner, not a target of the IRS.",
     accent: "emerald",
   },
   AHT: {
     name: "The American Healthcare Trust",
-    frame: "Universal Primary Maintenance + Open Market Specialty",
+    frame: "Competition, Transparency & Choice — Not Bureaucracy",
     description:
-      "Universal Primary Maintenance with an Open Market Specialty Capitalist Framework. The core narrative is the Bifurcation of Care — routine maintenance as a public utility, complex specialty care as a hyper-transparent, competitive market.",
+      "Lower healthcare costs through competition, not rationing. Routine care is delivered by private, independent family doctors who are paid for results — not paperwork. All specialty and hospital care stays in a fully private market with publicly posted, legally binding prices, where your private insurance keeps driving every decision. Markets and price transparency do the work that bureaucracy never could.",
     accent: "cyan",
   },
 };
@@ -369,7 +369,7 @@ export const PROPOSALS: Proposal[] = [
     plain: {
       headline:
         "One simple sales tax, already built into the price tag. No forms, no filing, no April 15th.",
-      body: "Instead of taxing your paycheck, the country collects when money is spent — and the tax is already included in the sticker price, so the price you see is the price you pay. Your monthly dividend check covers the tax on essentials like groceries and rent, and a 50% surcharge on housing speculators keeps investors from buying up your neighborhood. The home you live in is exempt.",
+      body: "Instead of taxing your paycheck, the country collects when money is spent — and the tax is already included in the sticker price, so the price you see is the price you pay. A monthly rebate returns the tax on essentials like groceries and rent before you pay it, and a 50% surcharge on housing speculators keeps investors from buying up your neighborhood. The home you live in is exempt.",
     },
     icon: "zap",
     featured: false,
@@ -417,13 +417,13 @@ export const PROPOSALS: Proposal[] = [
     pillar: "AST",
     status: "Passed",
     title: "The Citizen's Dividend",
-    tagline: "Every citizen is a shareholder. Every shareholder gets paid.",
+    tagline: "Your own money back. No American is taxed on the necessities of life.",
     summary:
-      "A monthly direct deposit to every legal resident, paid in advance of consumption and calculated to fully offset the Standard Sales Tax on poverty-line necessities — making the effective rate for the poor 0% or negative.",
+      "A monthly rebate paid in advance to every household, sized to return the Standard Sales Tax on the necessities of life — food, shelter, energy. The same flat amount for everyone, no means-testing and no new bureaucracy: the tax on survival is simply refunded.",
     plain: {
       headline:
-        "Every American gets a monthly check that covers the sales tax on essentials — before you spend a dime.",
-      body: "If the country is run like a company every citizen owns, then every citizen should get paid. The dividend is a simple monthly deposit, sized so that food, shelter, and energy are effectively tax-free for everyone. No applications, no paperwork, no qualifying — it just shows up.",
+        "Nobody pays a dime of tax on the basics — the sales tax on necessities is rebated to you up front.",
+      body: "A national sales tax should never tax the necessities of life. So before you spend anything, the same flat rebate lands in every household's account, sized to cover the tax on food, shelter, and energy. No applications, no income forms, no qualifying — just your own money, returned. You only ever pay tax on what you choose to spend beyond the basics.",
     },
     icon: "hand-coins",
     featured: false,
@@ -437,12 +437,12 @@ export const PROPOSALS: Proposal[] = [
       ],
     },
     cleanSlate: {
-      title: "Pre-refund the tax on survival",
-      body: "The Dividend is a monthly deposit, paid in advance, sized to fully offset the Sales Tax on poverty-line necessities. The effective rate for the poor becomes 0% or negative; the middle class pays only on discretionary spending; the wealthy pay full freight on luxury consumption.",
+      title: "Rebate the tax on the necessities of life",
+      body: "The Dividend is a monthly rebate, paid in advance, sized to return the Sales Tax on the necessities of life. Because everyone gets the same flat amount, you keep your dignity and your privacy — there is no income form to file and no bureaucrat deciding who qualifies. You are taxed only on what you choose to spend beyond the basics.",
       points: [
-        "Monthly direct deposit to every legal resident.",
-        "Sized to the poverty line — food, shelter, energy fully offset.",
-        "Transfers purchasing power from high-savers to high-spenders, raising the velocity of money. Stimulative, not deflationary.",
+        "The same flat monthly rebate to every household — no means-testing, no paperwork.",
+        "Sized to cover the tax on the necessities of life: food, shelter, energy.",
+        "You control your own tax bill: spend modestly and pay almost nothing; the biggest spenders pay the most.",
       ],
     },
     keyFacts: [
@@ -453,8 +453,8 @@ export const PROPOSALS: Proposal[] = [
     ],
     sections: [
       {
-        heading: "The progressivity flip",
-        body: "By pre-refunding the tax on basic necessities, the AST turns a 'regressive' consumption tax into a progressive system: effective rates rise smoothly with discretionary spending, and the largest consumers — the wealthy — pay the most.",
+        heading: "Why this is fair to everyone",
+        body: "Critics of a sales tax worry it hits working families hardest. Rebating the tax on necessities up front answers that completely: a family that spends carefully effectively pays nothing, while the tax rises only as spending climbs into luxuries. No one is punished for earning, saving, or getting ahead — you are taxed strictly on what you choose to consume.",
       },
     ],
   },
@@ -466,11 +466,11 @@ export const PROPOSALS: Proposal[] = [
     title: "The Bifurcation Model",
     tagline: "Maintenance is a utility. Specialty care is a market. Stop confusing the two.",
     summary:
-      "Tier 1: Universal Primary Care at $1,000/capita capitation, free at point of service. Tier 2: an Open Market for specialty care driven by mandatory all-in API pricing pushed daily to the AHT Oracle.",
+      "Tier 1: a fixed $1,000/capita primary-care benefit delivered by private, independent family doctors with no copay. Tier 2: an Open Market for specialty care driven by mandatory all-in API pricing pushed daily to the AHT Oracle, with private insurance still driving every purchase.",
     plain: {
       headline:
-        "A free family doctor for every American — and honest price tags on everything else.",
-      body: "Health care gets split into two simple halves. Checkups, vaccines, kids' ear infections, managing blood pressure: free at your family doctor, for everyone. Surgery and specialists: covered by insurance that gets about 40% cheaper, with every hospital required to post real, binding prices you can compare like airline tickets.",
+        "A private family doctor with no paperwork — and honest, posted price tags on everything else.",
+      body: "Health care splits into two simple halves. Everyday care — checkups, vaccines, kids' ear infections, blood pressure — goes to a private family doctor you choose, with no copay and no claim forms. The big stuff — surgery, specialists — stays in a competitive private market where insurance runs about 40% cheaper and every hospital must post real, binding prices you can compare like airline tickets.",
     },
     icon: "split",
     featured: true,
@@ -485,7 +485,7 @@ export const PROPOSALS: Proposal[] = [
     },
     cleanSlate: {
       title: "Two tiers, one cryptographic bridge",
-      body: "Tier 1 (Public Foundation): every citizen is assigned a PCP, free at point of service, funded at $1,000/capita via Risk-Adjusted Capitation + Health Delta Bonus — doctors are paid to improve biometrics, not chase volume. Tier 2 (Open Market): all specialty and catastrophic care competes in a hyper-transparent market where every provider pushes binding all-in prices to the AHT Oracle daily.",
+      body: "Tier 1 (Everyday Care): every citizen chooses their own private family doctor, with no copay and no claim forms, funded at a fixed $1,000/capita via Risk-Adjusted Capitation + Health Delta Bonus — independent doctors are paid for results, not volume. Tier 2 (Open Market): all specialty and catastrophic care competes in a fully private, hyper-transparent market where every provider pushes binding all-in prices to the AHT Oracle daily, and private insurance keeps driving the purchasing decisions.",
       points: [
         "Tier 1: $1,000 per capita/year. Prevention, vaccination, chronic disease management — free at point of service.",
         "Health Delta Bonus: Bonus = (Metric t₁ − Metric t₀) × Complexity Factor. Sick patients become the most financially desirable in the system.",
@@ -708,8 +708,8 @@ export const PLAN_FAQS: Record<Pillar, PlanFaq[]> = {
     },
     {
       q: "A 20% sales tax sounds like a lot. Won't that hurt families?",
-      a: "Every American gets a monthly dividend check sized to cover the sales tax on essentials — groceries, rent, utilities — before you spend anything. Add zero tax on your paycheck, and most families come out well ahead.",
-      more: "Because the dividend pre-pays the tax on necessities, the poorest families effectively pay 0% or less, the middle class pays only on extras, and the biggest spenders pay the most.",
+      a: "Before you spend a dollar, a monthly rebate lands in your account sized to return the tax on essentials — groceries, rent, utilities. Add zero tax on your paycheck, and most families come out well ahead. You're taxed only on what you choose to buy beyond the basics.",
+      more: "Because the rebate refunds the tax on necessities up front, a family that spends carefully pays almost nothing, the middle class pays only on extras, and the biggest spenders pay the most. You decide your own tax bill at the cash register.",
       link: { href: "/policy/citizens-dividend", label: "How the dividend works" },
     },
     {
@@ -727,13 +727,13 @@ export const PLAN_FAQS: Record<Pillar, PlanFaq[]> = {
   AHT: [
     {
       q: "What actually changes for my family?",
-      a: "Everyone gets a family doctor, free at every visit — checkups, vaccines, kids' ear infections, blood pressure, diabetes care. You only deal with insurance for the big things, like surgery.",
+      a: "You pick your own private family doctor, who handles everyday care — checkups, vaccines, kids' ear infections, blood pressure, diabetes — with no copay and no claim forms. For anything bigger, like surgery, you shop a competitive private market with prices posted up front. Your insurance keeps running the show; it just gets a lot cheaper.",
       link: { href: "/policy/bifurcation-model", label: "How the two halves work" },
     },
     {
       q: "Do I lose my current insurance?",
-      a: "You keep insurance for major care — it just gets roughly 40% cheaper, because it no longer has to cover everyday doctor visits. The routine stuff simply becomes free.",
-      more: "Today your premiums quietly fund an army of paperwork for routine visits. When the everyday layer is handled by your free family doctor, insurance goes back to doing its real job: covering the big, rare, expensive events.",
+      a: "No — private insurance still drives the entire system. It simply stops paying for routine checkups, so premiums fall roughly 40% and it goes back to covering the big, rare, expensive events it was built for.",
+      more: "Today your premiums quietly fund an army of paperwork for routine visits. Move that everyday layer to your own family doctor, and insurance does its real job — covering surgery, cancer, and trauma — in a competitive market where every price is posted and legally binding.",
       link: { href: "/policy/bifurcation-model", label: "Read the full blueprint" },
     },
     {
@@ -951,9 +951,155 @@ export const ROADMAP: RoadmapPhase[] = [
   },
 ];
 
+// The American Shareholder Trust rollout — the tax & spending transition.
+// Same Strangler Fig logic: the new funding system is built around the old
+// tax code over ten years, so no paycheck, business, or program is shocked.
+export const AST_ROADMAP: RoadmapPhase[] = [
+  {
+    phase: 1,
+    name: "The Foundation",
+    years: "Years 1–3",
+    goal: "Build the rails — your paycheck doesn't change yet",
+    icon: "landmark",
+    accent: "emerald",
+    milestones: [
+      {
+        title: "The Office of Trust Valuation (OTV) stands up",
+        detail:
+          "A lean market-monitor replaces the IRS audit machine. Instead of auditing your receipts, it values large companies by watching public markets — a fraction of the headcount and cost.",
+      },
+      {
+        title: "The Autopilot Thresholds are locked in",
+        detail:
+          "Trigger levels (≈ $29M personal, $50M business) are written into law and indexed to national medians, so they can never quietly drift down onto working families the way old brackets did.",
+      },
+      {
+        title: "Legacy Savings Credit registration opens",
+        detail:
+          "Americans register savings they've already paid tax on to lock in a 20% credit — a guarantee, before anything else changes, that old money is never taxed twice.",
+      },
+      {
+        title: "The growth share begins on the mega-caps",
+        detail:
+          "Only the very largest public companies start paying the 40% share of new growth in non-voting stock. No cash leaves any business, and income and payroll taxes are untouched.",
+      },
+    ],
+  },
+  {
+    phase: 2,
+    name: "The Crossover",
+    years: "Years 4–6",
+    goal: "The sales tax phases in as the income tax phases out — dollar for dollar",
+    icon: "zap",
+    accent: "cyan",
+    milestones: [
+      {
+        title: "The Standard Sales Tax goes live, in steps",
+        detail:
+          "Built into sticker prices and introduced gradually, while income-tax withholding is cut by the same amount at each step. Paychecks stay net-neutral on the way in, then turn net-positive.",
+      },
+      {
+        title: "The Citizen's Rebate switches on",
+        detail:
+          "The monthly rebate on life's necessities begins the same day the sales tax does — so food, shelter, and energy are never taxed for anyone, from day one of the new tax.",
+      },
+      {
+        title: "The growth share expands to all large firms",
+        detail:
+          "Every company over the $50M threshold joins the model. Small businesses still owe nothing, and founders keep 100% of their voting control — payment is in stock, never cash.",
+      },
+      {
+        title: "States get the Piggyback offer",
+        detail:
+          "States that abolish their own income tax can ride a small surcharge on the federal sales tax — one collection system, one set of paperwork, lower combined rates for residents.",
+      },
+    ],
+  },
+  {
+    phase: 3,
+    name: "The Clean Slate",
+    years: "Years 7–10",
+    goal: "The income tax is gone for good — and the debt starts falling",
+    icon: "shield-check",
+    accent: "violet",
+    milestones: [
+      {
+        title: "The income tax and payroll tax are repealed",
+        detail:
+          "Federal income tax and FICA come off the books entirely. Paychecks are 100% take-home nationwide, and April 15th stops existing for working Americans.",
+      },
+      {
+        title: "The IRS audit apparatus is decommissioned",
+        detail:
+          "With nothing left to withhold or audit, the legacy collection machine is retired. The lightweight OTV becomes the nation's sole revenue authority.",
+      },
+      {
+        title: "The Debt-Brake engages",
+        detail:
+          "The year-end surplus is pointed straight at the national debt, and the variable estate tax glides toward 0% as the debt is paid down — the first sustained paydown in a generation.",
+      },
+      {
+        title: "The system runs on autopilot",
+        detail:
+          "Thresholds self-index to national prosperity. No politician can raise your taxes without first making the whole country wealthier — the tax shelter is everyone else's success.",
+      },
+    ],
+  },
+];
+
 // ---------------------------------------------------------------------------
 // Impact tracker configuration (mockup live counters)
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Fiscal sustainability — "Promises Kept" (revenue vs. expenditure breakdown)
+// ---------------------------------------------------------------------------
+//
+// Every figure ties back to the published reconciliation:
+//   Revenue $5,800B − Promises $3,500B − New Trust systems $2,220B = +$80B.
+// The "Legacy" line ($3,500B) is broken out here into the specific promises
+// that are funded in full, so no American can claim a benefit was cut.
+
+export const FISCAL = {
+  revenue: 5800, // $B/yr — AST Engine A + B
+  surplus: 80, // $B/yr — first dollars toward paying down the debt
+  /** Existing obligations funded 100% — nothing cut, nothing means-tested away. */
+  promisesKept: [
+    {
+      label: "Social Security",
+      amount: 1450,
+      note: "Every check honored in full — not one benefit reduced.",
+    },
+    {
+      label: "Defense & Veterans",
+      amount: 950,
+      note: "National security and the promises to those who served, fully funded.",
+    },
+    {
+      label: "Interest on the Debt",
+      amount: 650,
+      note: "Paid on schedule — protecting America's credit and the dollar.",
+    },
+    {
+      label: "Everything Else Government Does",
+      amount: 450,
+      note: "Roads, bridges, courts, borders — core services, uninterrupted.",
+    },
+  ],
+  /** What the plan adds on top — funded inside the same revenue, no borrowing. */
+  newSystems: [
+    {
+      label: "American Healthcare Trust",
+      amount: 1220,
+      note: "Private family doctors + private-market insurance vouchers.",
+    },
+    {
+      label: "The Citizen's Rebate",
+      amount: 1000,
+      note: "The sales tax on life's necessities, returned to every household.",
+    },
+  ],
+} as const;
 
 export const IMPACT_TRACKER = {
   dividend: {
@@ -961,8 +1107,8 @@ export const IMPACT_TRACKER = {
     perSecond: 1_000_000_000_000 / (365 * 24 * 60 * 60),
     // mock starting point: ~2.4 years of program operation
     baseAmount: 2_400_000_000_000,
-    label: "Total Citizen's Dividends Distributed",
-    sublabel: "Monthly dividends fully offsetting the poverty line, paid to every legal resident",
+    label: "Total Sales Tax Rebated to Households",
+    sublabel: "The tax on life's necessities, returned in advance — your own money back, no means-testing",
   },
   healthSavings: {
     statusQuo: 2.15, // $T

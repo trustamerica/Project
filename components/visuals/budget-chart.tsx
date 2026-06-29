@@ -25,11 +25,11 @@ const ROW_STYLE: Record<string, { caption: string; bar: string; text?: string }>
     bar: "bg-stone-400",
   },
   "AHT Costs": {
-    caption: "Free family doctors + insurance vouchers",
+    caption: "Private family doctors + insurance vouchers",
     bar: "bg-sky-500",
   },
   "Citizen's Dividend": {
-    caption: "Monthly checks to every American",
+    caption: "Sales-tax rebate to every household",
     bar: "bg-amber-500",
   },
   "Net Balance": {
@@ -97,8 +97,8 @@ export function BudgetChart() {
       </div>
       <p className="mt-6 text-xs leading-relaxed text-stone-500">
         Projected annual figures from the published AST/AHT Financial
-        Reconciliation. The plan pays for the dividend, the doctors, and
-        everything the government already does — and still ends the year in
+        Reconciliation. The plan pays for the rebate, the doctors, and every
+        promise the government already keeps — and still ends the year in
         the black.
       </p>
     </div>
