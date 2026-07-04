@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { BadgeCheck, Building2, ClipboardCheck, Scale } from "lucide-react";
+import { BadgeCheck, Building2, ClipboardCheck, MailCheck, Scale } from "lucide-react";
+import { CONTACT_EMAIL, mailtoHref } from "@/lib/site";
 
 const ROLES = [
   {
@@ -22,11 +23,20 @@ const ROLES = [
 
 export function OtvForm() {
   const [role, setRole] = useState<(typeof ROLES)[number]["id"]>("auditor");
-  const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState("");
+  const [background, setBackground] = useState("");
+  const [drafted, setDrafted] = useState(false);
+
+  const roleTitle = ROLES.find((r) => r.id === role)?.title ?? "";
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    const subject = `OTV Working Group — ${roleTitle} application`;
+    const body =
+      `I'd like to join the ${roleTitle} working group when the OTV charters its first regional chapters.\n\n` +
+      `Name: ${name}\n\nRelevant background:\n${background || "(none provided)"}`;
+    window.location.href = mailtoHref(subject, body);
+    setDrafted(true);
   };
 
   return (
@@ -46,27 +56,33 @@ export function OtvForm() {
         </div>
       </div>
 
-      {submitted ? (
+      {drafted ? (
         <div className="mt-8 flex flex-col items-center rounded-xl border border-blue-300 bg-blue-50 p-10 text-center">
-          <BadgeCheck className="h-12 w-12 text-blue-800" />
+          <MailCheck className="h-12 w-12 text-blue-800" />
           <h3 className="mt-4 text-lg font-bold text-slate-900">
-            Application received
+            One step left — hit Send.
           </h3>
           <p className="mt-2 max-w-md text-sm text-slate-600">
-            Your application to the{" "}
-            <span className="font-bold text-blue-900">
-              {ROLES.find((r) => r.id === role)?.title}
-            </span>{" "}
-            working group has been logged (mockup). When the OTV charters its
-            first regional chapters, applicants are contacted in submission
-            order.
+            We opened your{" "}
+            <span className="font-bold text-blue-900">{roleTitle}</span>{" "}
+            application as a ready-to-send email in your mail app. Press Send
+            to get in line — when the OTV charters its first regional
+            chapters, applicants are contacted in submission order. If nothing
+            opened, email{" "}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="font-semibold text-blue-900 underline decoration-blue-300 underline-offset-2 hover:text-blue-950"
+            >
+              {CONTACT_EMAIL}
+            </a>{" "}
+            directly.
           </p>
           <button
             type="button"
-            onClick={() => setSubmitted(false)}
+            onClick={() => setDrafted(false)}
             className="mt-6 text-sm font-semibold text-blue-900 hover:text-blue-950"
           >
-            Submit another application
+            Back to the form
           </button>
         </div>
       ) : (
@@ -95,31 +111,19 @@ export function OtvForm() {
             ))}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="otv-name" className="text-sm font-semibold text-slate-700">
-                Full name
-              </label>
-              <input
-                id="otv-name"
-                required
-                type="text"
-                placeholder="Jane Q. Citizen"
-                className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-red-600 focus:outline-none"
-              />
-            </div>
-            <div>
-              <label htmlFor="otv-email" className="text-sm font-semibold text-slate-700">
-                Email
-              </label>
-              <input
-                id="otv-email"
-                required
-                type="email"
-                placeholder="you@example.com"
-                className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-red-600 focus:outline-none"
-              />
-            </div>
+          <div>
+            <label htmlFor="otv-name" className="text-sm font-semibold text-slate-700">
+              Full name
+            </label>
+            <input
+              id="otv-name"
+              required
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Jane Q. Citizen"
+              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-red-600 focus:outline-none"
+            />
           </div>
 
           <div>
@@ -129,6 +133,8 @@ export function OtvForm() {
             <textarea
               id="otv-background"
               rows={3}
+              value={background}
+              onChange={(e) => setBackground(e.target.value)}
               placeholder="Accounting, market analysis, claims adjustment, actuarial work, software auditing…"
               className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-red-600 focus:outline-none"
             />
@@ -146,6 +152,10 @@ export function OtvForm() {
             <BadgeCheck className="h-4 w-4" />
             Apply to the working group
           </button>
+          <p className="text-xs leading-relaxed text-slate-400">
+            Opens a pre-written application email to {CONTACT_EMAIL} in your
+            own mail app — you see exactly what&rsquo;s sent before it goes.
+          </p>
         </form>
       )}
     </div>

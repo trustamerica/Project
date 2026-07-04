@@ -157,8 +157,8 @@ export function LetterGenerator() {
           </button>
           <p className="flex items-start gap-2 text-xs text-slate-500">
             <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            Mockup generator — paste into your representative&rsquo;s contact
-            form or constituent mail portal.
+            Drafted entirely in your browser — copy it, then paste into your
+            representative&rsquo;s contact form or constituent mail portal.
           </p>
         </div>
 

@@ -10,8 +10,8 @@ A polished, interactive political action and policy advocacy website presenting 
 
 ## Tech Stack
 
-- [Next.js 15](https://nextjs.org/) (App Router, React 19, TypeScript)
-- [Tailwind CSS 4](https://tailwindcss.com/) — dark mode default, emerald/cyan neon accents
+- [Next.js 15](https://nextjs.org/) (App Router, React 19, TypeScript, static export)
+- [Tailwind CSS 4](https://tailwindcss.com/) — patriotic light theme: navy primary, flag-red secondary, gold accents
 - [Lucide React](https://lucide.dev/) iconography
 
 ## Getting Started
@@ -19,14 +19,32 @@ A polished, interactive political action and policy advocacy website presenting 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production build
+npm run build    # static export → out/
 ```
+
+## Deploying to Cloudflare Pages
+
+The site is a fully static export (`output: "export"` in `next.config.ts`) — no
+server, no backend, no environment variables.
+
+1. Push this repository to GitHub (or GitLab).
+2. In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**.
+3. Use these build settings:
+   - **Framework preset:** Next.js (Static HTML Export)
+   - **Build command:** `npm run build`
+   - **Build output directory:** `out`
+4. Deploy. Every push to `main` redeploys automatically.
+
+All visitor interaction happens through the visitor's own mail client via
+`mailto:` links to **info@trustamericaproject.com** — signing the petition /
+subscribing to updates and applying to an OTV working group both open a
+pre-written email. No data is collected or stored by the site itself.
 
 ## Site Map
 
 | Route | Description |
 | --- | --- |
-| `/` | Hero, interactive **Dual Engines Dashboard**, live **Impact Tracker** counters, Reconciliation Ledger, roadmap teaser |
+| `/` | Hero, interactive **Dual Engines Dashboard**, projected **Impact Tracker** figures, Reconciliation Ledger, roadmap teaser |
 | `/policy` | Policy & Proposals Hub — client-side filtering by pillar (AST/AHT) and status (Drafting / Active Campaign / Passed) |
 | `/policy/[slug]` | Dynamic proposal blueprint: Problem Statement vs. Clean Slate Architecture, key facts, deep-dive sections, and the **CPP wage calculator** |
 | `/roadmap` | 3-phase horizontal "Strangler Fig" implementation timeline (Years 1–10) |
@@ -44,5 +62,6 @@ Presentation components are cleanly separated from the policy data store:
 - `app/` — App Router pages; proposal pages are statically generated via
   `generateStaticParams`.
 
-All counters, forms, and generators are client-side mockups — no data is transmitted
-or stored.
+All calculators and generators run entirely client-side; the petition/email-signup
+and working-group forms hand off to the visitor's own mail client via `mailto:`.
+The site transmits and stores nothing.

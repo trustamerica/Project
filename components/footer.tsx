@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/logo";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -63,13 +64,26 @@ export function Footer() {
                   Join a Working Group
                 </Link>
               </li>
+              <li>
+                <Link href="/action#petition" className="text-slate-600 hover:text-slate-900">
+                  Get Email Updates
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="text-slate-600 hover:text-blue-900"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
             </ul>
           </div>
         </div>
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-300/70 pt-8 sm:flex-row sm:items-center">
           <p className="text-xs text-slate-500">
             Trust America Project — Official Policy Record 001-AST (Rev 14.0) ·
-            Civic mockup for policy advocacy.
+            A citizen policy proposal, not enacted law.
           </p>
           <p className="text-xs text-slate-500">
             Non-partisan. Built for neighbors, not insiders.

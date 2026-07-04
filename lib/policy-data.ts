@@ -1048,7 +1048,7 @@ export const AST_ROADMAP: RoadmapPhase[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Impact tracker configuration (mockup live counters)
+// Impact tracker configuration (projected figures from the AST/AHT reconciliation)
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
