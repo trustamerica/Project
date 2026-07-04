@@ -2,14 +2,14 @@ import { cn } from "@/lib/utils";
 import type { Pillar, ProposalStatus } from "@/lib/policy-data";
 
 const STATUS_STYLES: Record<ProposalStatus, string> = {
-  Drafting: "bg-stone-100 text-stone-600 border-stone-300",
+  Drafting: "bg-slate-100 text-slate-600 border-slate-300",
   "Active Campaign": "bg-amber-100 text-amber-800 border-amber-300",
-  Passed: "bg-green-100 text-green-800 border-green-300",
+  Passed: "bg-blue-100 text-blue-900 border-blue-300",
 };
 
 const PILLAR_STYLES: Record<Pillar, string> = {
-  AST: "bg-green-100 text-green-800 border-green-300",
-  AHT: "bg-sky-100 text-sky-800 border-sky-300",
+  AST: "bg-blue-100 text-blue-900 border-blue-300",
+  AHT: "bg-red-100 text-red-800 border-red-300",
 };
 
 export function StatusBadge({ status }: { status: ProposalStatus }) {

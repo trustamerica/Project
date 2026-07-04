@@ -38,9 +38,9 @@ function useReveal<T extends HTMLElement>() {
 }
 
 const OUT_SEGMENTS = [
-  { key: "promises", label: "Promises kept", bar: "bg-stone-500" },
-  { key: "health", label: "New health system", bar: "bg-sky-500" },
-  { key: "rebate", label: "Your tax rebate", bar: "bg-amber-500" },
+  { key: "promises", label: "Promises kept", bar: "bg-slate-500" },
+  { key: "health", label: "New health system", bar: "bg-[#b04a49]" },
+  { key: "rebate", label: "Your tax rebate", bar: "bg-[#c98500]" },
 ] as const;
 
 export function FiscalSustainability() {
@@ -60,21 +60,21 @@ export function FiscalSustainability() {
   };
 
   return (
-    <section className="border-y border-stone-200 bg-sand">
+    <section className="border-y border-slate-200 bg-mist">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-stone-500">
-            <ShieldCheck className="h-4 w-4 text-green-700" />
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
+            <ShieldCheck className="h-4 w-4 text-blue-800" />
             A Sustainable Future — Without Breaking a Single Promise
           </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Every Promise Kept. The Debt Finally Falling.
           </h2>
-          <p className="mt-4 leading-relaxed text-stone-600">
+          <p className="mt-4 leading-relaxed text-slate-600">
             The fear with any big reform is that something you were counting on
             gets cut to pay for it. This plan does the opposite. Social Security,
             the military, our veterans, the interest on the debt — all funded
-            <span className="font-semibold text-stone-900"> in full</span>. The
+            <span className="font-semibold text-slate-900"> in full</span>. The
             new private-market health system and your tax rebate are paid for on
             top of that. And for the first time in a generation, the year still
             ends with money left over to start paying the debt down.
@@ -84,40 +84,40 @@ export function FiscalSustainability() {
         {/* The in-vs-out infographic */}
         <div
           ref={ref}
-          className="mx-auto mt-12 max-w-3xl rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-9"
+          className="mx-auto mt-12 max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9"
         >
           {/* Money coming in */}
           <div className="flex items-baseline justify-between gap-3">
-            <span className="text-sm font-bold text-stone-800">Money coming in</span>
-            <span className="font-serif text-base font-bold tabular-nums text-green-700">
+            <span className="text-sm font-bold text-slate-800">Money coming in</span>
+            <span className="font-serif text-base font-bold tabular-nums text-blue-800">
               {money(FISCAL.revenue)}
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-stone-500">
+          <p className="mt-0.5 text-xs text-slate-500">
             A minority share of big-business growth + the sales tax — no income
             tax, no payroll tax
           </p>
-          <div className="mt-2 h-6 w-full overflow-hidden rounded-full bg-stone-100">
+          <div className="mt-2 h-6 w-full overflow-hidden rounded-full bg-slate-100">
             <div
-              className="h-full rounded-full bg-green-600 transition-all duration-1000 ease-out"
+              className="h-full rounded-full bg-[#256abf] transition-all duration-1000 ease-out"
               style={{ width: shown ? "100%" : "0%" }}
             />
           </div>
 
           {/* Money going out — stacked, same scale */}
           <div className="mt-7 flex items-baseline justify-between gap-3">
-            <span className="text-sm font-bold text-stone-800">Money going out</span>
-            <span className="font-serif text-base font-bold tabular-nums text-stone-600">
+            <span className="text-sm font-bold text-slate-800">Money going out</span>
+            <span className="font-serif text-base font-bold tabular-nums text-slate-600">
               {money(promisesTotal + healthTotal + rebateTotal)}
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-stone-500">
+          <p className="mt-0.5 text-xs text-slate-500">
             Every existing promise, plus the new systems — all inside the same
             revenue, with nothing borrowed
           </p>
-          {/* The track is tinted green; as spending fills in, the green
+          {/* The track is tinted light blue; as spending fills in, the tinted
               remainder that's left over is, literally, the surplus. */}
-          <div className="mt-2 flex h-6 w-full overflow-hidden rounded-full bg-green-100">
+          <div className="mt-2 flex h-6 w-full overflow-hidden rounded-full bg-blue-100">
             {OUT_SEGMENTS.map((seg, i) => (
               <div
                 key={seg.key}
@@ -131,23 +131,23 @@ export function FiscalSustainability() {
           </div>
 
           {/* Legend */}
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-stone-600">
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-600">
             {OUT_SEGMENTS.map((seg) => (
               <span key={seg.key} className="inline-flex items-center gap-1.5">
                 <span className={cn("h-3 w-3 rounded-sm", seg.bar)} /> {seg.label}
               </span>
             ))}
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-sm border border-green-600 bg-green-100" />{" "}
+              <span className="h-3 w-3 rounded-sm border border-[#256abf] bg-blue-100" />{" "}
               Surplus
             </span>
           </div>
 
           {/* Surplus callout */}
-          <div className="mt-6 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4">
-            <ArrowDownRight className="mt-0.5 h-5 w-5 shrink-0 text-green-700" />
-            <p className="text-sm leading-relaxed text-stone-700">
-              <span className="font-bold text-green-800">
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
+            <ArrowDownRight className="mt-0.5 h-5 w-5 shrink-0 text-blue-800" />
+            <p className="text-sm leading-relaxed text-slate-700">
+              <span className="font-bold text-blue-900">
                 {money(FISCAL.surplus)} left over, every year.
               </span>{" "}
               The budget balances with room to spare — and that surplus is the
@@ -159,24 +159,24 @@ export function FiscalSustainability() {
 
         {/* Promises kept — receipts */}
         <div className="mx-auto mt-12 max-w-4xl">
-          <h3 className="text-center text-sm font-bold uppercase tracking-wider text-stone-500">
+          <h3 className="text-center text-sm font-bold uppercase tracking-wider text-slate-500">
             What stays exactly as promised — funded 100%
           </h3>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {FISCAL.promisesKept.map((p) => (
               <div
                 key={p.label}
-                className="flex items-start gap-3 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
+                className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
               >
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-bold text-stone-900">{p.label}</span>
-                    <span className="font-serif text-sm font-bold tabular-nums text-green-700">
+                    <span className="font-bold text-slate-900">{p.label}</span>
+                    <span className="font-serif text-sm font-bold tabular-nums text-blue-800">
                       {money(p.amount)}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-stone-500">
+                  <p className="mt-1 text-xs leading-relaxed text-slate-500">
                     {p.note}
                   </p>
                 </div>
@@ -187,7 +187,7 @@ export function FiscalSustainability() {
 
         {/* Through-sunset reassurance */}
         <div className="mx-auto mt-10 max-w-2xl text-center">
-          <p className="text-sm leading-relaxed text-stone-600">
+          <p className="text-sm leading-relaxed text-slate-600">
             And nothing is switched off overnight. Over a careful ten-year
             transition, the old programs keep running side by side with the new
             ones and are funded straight through their sunset — no American ever
@@ -196,7 +196,7 @@ export function FiscalSustainability() {
           </p>
           <Link
             href="/roadmap"
-            className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-green-800 hover:text-green-900"
+            className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-900 hover:text-blue-950"
           >
             See the ten-year transition <ArrowRight className="h-4 w-4" />
           </Link>

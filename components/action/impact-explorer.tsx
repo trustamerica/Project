@@ -8,20 +8,20 @@ import { PolicyIcon } from "@/components/icon";
 
 const ACCENTS = {
   emerald: {
-    text: "text-green-800",
-    icon: "text-green-700",
-    border: "border-green-300",
-    bg: "bg-green-100",
-    dot: "bg-green-600",
-    activeTab: "border-green-400 bg-green-50 text-green-900",
+    text: "text-blue-900",
+    icon: "text-blue-800",
+    border: "border-blue-300",
+    bg: "bg-blue-100",
+    dot: "bg-blue-700",
+    activeTab: "border-blue-400 bg-blue-50 text-blue-950",
   },
   cyan: {
-    text: "text-sky-800",
-    icon: "text-sky-700",
-    border: "border-sky-300",
-    bg: "bg-sky-100",
-    dot: "bg-sky-600",
-    activeTab: "border-sky-400 bg-sky-50 text-sky-900",
+    text: "text-red-800",
+    icon: "text-red-700",
+    border: "border-red-300",
+    bg: "bg-red-100",
+    dot: "bg-red-600",
+    activeTab: "border-red-400 bg-red-50 text-red-900",
   },
   amber: {
     text: "text-amber-800",
@@ -45,10 +45,10 @@ export function ImpactExplorer() {
     <div id="impact-explorer" className="scroll-mt-24">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
-            How It Affects <span className="text-green-800">You</span>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            How It Affects <span className="text-blue-900">You</span>
           </h2>
-          <p className="mt-2 text-sm text-stone-600">
+          <p className="mt-2 text-sm text-slate-600">
             Meet three of your neighbors and see what the plan means for each
             of them.
           </p>
@@ -58,7 +58,7 @@ export function ImpactExplorer() {
             type="button"
             onClick={() => step(-1)}
             aria-label="Previous persona"
-            className="rounded-lg border border-stone-300 bg-white p-2.5 text-stone-500 transition-colors hover:border-stone-400 hover:text-stone-900"
+            className="rounded-lg border border-slate-300 bg-white p-2.5 text-slate-500 transition-colors hover:border-slate-400 hover:text-slate-900"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -66,7 +66,7 @@ export function ImpactExplorer() {
             type="button"
             onClick={() => step(1)}
             aria-label="Next persona"
-            className="rounded-lg border border-stone-300 bg-white p-2.5 text-stone-500 transition-colors hover:border-stone-400 hover:text-stone-900"
+            className="rounded-lg border border-slate-300 bg-white p-2.5 text-slate-500 transition-colors hover:border-slate-400 hover:text-slate-900"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -86,18 +86,18 @@ export function ImpactExplorer() {
                 "flex items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition-colors",
                 i === index
                   ? a.activeTab
-                  : "border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:text-stone-900"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
               )}
             >
               <span
                 className={cn(
                   "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-                  i === index ? a.bg : "bg-stone-100"
+                  i === index ? a.bg : "bg-slate-100"
                 )}
               >
                 <PolicyIcon
                   name={p.icon}
-                  className={cn("h-4.5 w-4.5", i === index ? a.icon : "text-stone-500")}
+                  className={cn("h-4.5 w-4.5", i === index ? a.icon : "text-slate-500")}
                 />
               </span>
               <span>
@@ -117,20 +117,20 @@ export function ImpactExplorer() {
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           {/* Status quo */}
-          <div className="rounded-xl border border-stone-200 bg-stone-50 p-6">
-            <h3 className="font-sans text-sm font-bold uppercase tracking-wider text-stone-500">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
+            <h3 className="font-sans text-sm font-bold uppercase tracking-wider text-slate-500">
               {persona.statusQuo.title}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-stone-600">
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
               {persona.statusQuo.body}
             </p>
             <dl className="mt-5 grid grid-cols-3 gap-3">
               {persona.statusQuo.stats.map((s) => (
                 <div key={s.label} className="rounded-lg bg-white p-3 shadow-sm">
-                  <dt className="text-[10px] uppercase tracking-wider text-stone-400">
+                  <dt className="text-[10px] uppercase tracking-wider text-slate-400">
                     {s.label}
                   </dt>
-                  <dd className="mt-1 text-sm font-bold text-stone-700">{s.value}</dd>
+                  <dd className="mt-1 text-sm font-bold text-slate-700">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -149,13 +149,13 @@ export function ImpactExplorer() {
             <h3 className={cn("font-sans text-sm font-bold uppercase tracking-wider", accent.text)}>
               {persona.shift.title}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-stone-700">
+            <p className="mt-3 text-sm leading-relaxed text-slate-700">
               {persona.shift.body}
             </p>
             <dl className="mt-5 grid grid-cols-3 gap-3">
               {persona.shift.stats.map((s) => (
                 <div key={s.label} className={cn("rounded-lg p-3", accent.bg)}>
-                  <dt className="text-[10px] uppercase tracking-wider text-stone-600">
+                  <dt className="text-[10px] uppercase tracking-wider text-slate-600">
                     {s.label}
                   </dt>
                   <dd className={cn("mt-1 text-sm font-bold", accent.text)}>
@@ -167,7 +167,7 @@ export function ImpactExplorer() {
           </div>
         </div>
 
-        <p className="mt-6 flex items-start gap-3 border-t border-stone-200 pt-5 font-serif text-sm font-medium italic text-stone-700">
+        <p className="mt-6 flex items-start gap-3 border-t border-slate-200 pt-5 font-serif text-sm font-medium italic text-slate-700">
           <Quote className={cn("h-4 w-4 shrink-0", accent.icon)} />
           {persona.punchline}
         </p>
@@ -183,7 +183,7 @@ export function ImpactExplorer() {
             aria-label={`Show ${p.name}`}
             className={cn(
               "h-2 rounded-full transition-all",
-              i === index ? cn("w-8", ACCENTS[p.accent].dot) : "w-2 bg-stone-300"
+              i === index ? cn("w-8", ACCENTS[p.accent].dot) : "w-2 bg-slate-300"
             )}
           />
         ))}

@@ -14,13 +14,13 @@ export default function ActionPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
-        <span className="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">
+        <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
           Roll Up Your Sleeves
         </span>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl">
-          Take <span className="text-green-800">Action</span>
+        <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          Take <span className="text-blue-900">Action</span>
         </h1>
-        <p className="mt-5 text-lg leading-relaxed text-stone-600">
+        <p className="mt-5 text-lg leading-relaxed text-slate-600">
           Big changes start small: a signature, a letter, a neighbor who shows
           up. Every name and every envelope moves the plan from paper to law.
         </p>
@@ -34,7 +34,7 @@ export default function ActionPage() {
           <OtvForm />
         </div>
 
-        <div className="border-t border-stone-200 pt-12">
+        <div className="border-t border-slate-200 pt-12">
           <ImpactExplorer />
         </div>
       </div>

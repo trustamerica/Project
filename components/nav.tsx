@@ -22,15 +22,21 @@ export function Nav() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-stone-200 bg-cream/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-paper/90 backdrop-blur-xl">
+      {/* Flag stripe — red, white, and blue across the top of every page */}
+      <div aria-hidden className="flex h-1">
+        <span className="flex-1 bg-red-700" />
+        <span className="flex-1 bg-paper" />
+        <span className="flex-1 bg-blue-900" />
+      </div>
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-800">
-            <BrandMark className="h-5 w-5 text-cream" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-900">
+            <BrandMark className="h-5 w-5 text-paper" />
           </span>
-          <span className="font-serif text-sm font-bold leading-tight tracking-tight text-stone-900">
+          <span className="font-serif text-sm font-bold leading-tight tracking-tight text-slate-900">
             Trust America
-            <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500">
+            <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
               Project
             </span>
           </span>
@@ -44,8 +50,8 @@ export function Nav() {
               className={cn(
                 "rounded-md px-3.5 py-2 text-sm font-semibold transition-colors",
                 isActive(link.href)
-                  ? "bg-green-800/10 text-green-900"
-                  : "text-stone-600 hover:bg-stone-900/5 hover:text-stone-900"
+                  ? "bg-blue-900/10 text-blue-950"
+                  : "text-slate-600 hover:bg-slate-900/5 hover:text-slate-900"
               )}
             >
               {link.label}
@@ -53,7 +59,7 @@ export function Nav() {
           ))}
           <Link
             href="/action#petition"
-            className="ml-3 rounded-md bg-green-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-green-800"
+            className="ml-3 rounded-md bg-blue-800 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-900"
           >
             Sign the Petition
           </Link>
@@ -61,7 +67,7 @@ export function Nav() {
 
         <button
           type="button"
-          className="rounded-md p-2 text-stone-600 hover:bg-stone-900/5 md:hidden"
+          className="rounded-md p-2 text-slate-600 hover:bg-slate-900/5 md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -71,7 +77,7 @@ export function Nav() {
       </nav>
 
       {open && (
-        <div className="border-t border-stone-200 bg-cream px-4 pb-4 pt-2 md:hidden">
+        <div className="border-t border-slate-200 bg-paper px-4 pb-4 pt-2 md:hidden">
           {LINKS.map((link) => (
             <Link
               key={link.href}
@@ -80,8 +86,8 @@ export function Nav() {
               className={cn(
                 "block rounded-md px-3 py-2.5 text-sm font-semibold",
                 isActive(link.href)
-                  ? "bg-green-800/10 text-green-900"
-                  : "text-stone-600 hover:bg-stone-900/5 hover:text-stone-900"
+                  ? "bg-blue-900/10 text-blue-950"
+                  : "text-slate-600 hover:bg-slate-900/5 hover:text-slate-900"
               )}
             >
               {link.label}
@@ -90,7 +96,7 @@ export function Nav() {
           <Link
             href="/action#petition"
             onClick={() => setOpen(false)}
-            className="mt-2 block rounded-md bg-green-700 px-3 py-2.5 text-center text-sm font-semibold text-white"
+            className="mt-2 block rounded-md bg-blue-800 px-3 py-2.5 text-center text-sm font-semibold text-white"
           >
             Sign the Petition
           </Link>

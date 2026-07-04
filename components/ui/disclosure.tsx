@@ -20,17 +20,17 @@ export function Disclosure({
     <details
       open={defaultOpen}
       className={cn(
-        "group rounded-xl border border-stone-200 bg-white shadow-sm transition-colors open:border-stone-300 open:shadow",
+        "group rounded-xl border border-slate-200 bg-white shadow-sm transition-colors open:border-slate-300 open:shadow",
         className
       )}
     >
-      <summary className="flex cursor-pointer list-none select-none items-center justify-between gap-4 px-5 py-4 font-semibold text-stone-800 hover:text-stone-950 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none select-none items-center justify-between gap-4 px-5 py-4 font-semibold text-slate-800 hover:text-slate-950 [&::-webkit-details-marker]:hidden">
         <span className="text-sm sm:text-[15px]">{title}</span>
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stone-100 transition-colors group-open:bg-green-100">
-          <ChevronDown className="h-4 w-4 text-stone-500 transition-transform duration-200 group-open:rotate-180 group-open:text-green-800" />
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 transition-colors group-open:bg-blue-100">
+          <ChevronDown className="h-4 w-4 text-slate-500 transition-transform duration-200 group-open:rotate-180 group-open:text-blue-900" />
         </span>
       </summary>
-      <div className="border-t border-stone-100 px-5 pb-5 pt-4 text-sm leading-relaxed text-stone-600">
+      <div className="border-t border-slate-100 px-5 pb-5 pt-4 text-sm leading-relaxed text-slate-600">
         {children}
       </div>
     </details>

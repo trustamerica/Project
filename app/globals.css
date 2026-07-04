@@ -5,10 +5,10 @@
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: var(--font-display), Georgia, Cambria, "Times New Roman", serif;
 
-  /* Warm, neighborly palette */
-  --color-cream: #faf6ee;
-  --color-sand: #f3ecdd;
-  --color-ink: #33302a;
+  /* Patriotic palette — crisp white, deep navy ink, flag red accents */
+  --color-paper: #ffffff;
+  --color-mist: #f1f5fb;
+  --color-ink: #1e2a3f;
 
   --animate-ticker: ticker-pulse 2.5s ease-in-out infinite;
 }
@@ -18,12 +18,12 @@ html {
 }
 
 body {
-  background-color: var(--color-cream);
+  background-color: var(--color-paper);
   color: var(--color-ink);
   font-feature-settings: "cv11", "ss01";
 }
 
-/* Warm editorial headings — like the front page of a hometown paper */
+/* Confident campaign headings — set in serif like a founding document */
 h1,
 h2,
 h3 {
@@ -32,7 +32,7 @@ h3 {
 }
 
 ::selection {
-  background-color: rgba(22, 101, 52, 0.18);
+  background-color: rgba(30, 58, 138, 0.18);
 }
 
 /* Bars that grow in from the left on first paint */
@@ -63,5 +63,5 @@ h3 {
 /* Thin scrollbars to match the light UI */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #d6cdbd transparent;
+  scrollbar-color: #c3cede transparent;
 }

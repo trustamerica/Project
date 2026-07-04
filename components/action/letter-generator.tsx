@@ -71,16 +71,16 @@ export function LetterGenerator() {
   };
 
   return (
-    <div id="letter" className="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div id="letter" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100">
-          <PenLine className="h-5 w-5 text-green-700" />
+        <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100">
+          <PenLine className="h-5 w-5 text-blue-800" />
         </span>
         <div>
-          <h2 className="text-lg font-bold text-stone-900">
+          <h2 className="text-lg font-bold text-slate-900">
             Write to Your Representative
           </h2>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-slate-500">
             Ask for the Wage Clawback Clause and the Unjust Enrichment Tax —
             we&rsquo;ll draft the letter for you
           </p>
@@ -90,7 +90,7 @@ export function LetterGenerator() {
       <div className="mt-6 grid gap-6 lg:grid-cols-5">
         <div className="space-y-5 lg:col-span-2">
           <div>
-            <label htmlFor="lg-name" className="text-sm font-semibold text-stone-700">
+            <label htmlFor="lg-name" className="text-sm font-semibold text-slate-700">
               Your name
             </label>
             <input
@@ -99,18 +99,18 @@ export function LetterGenerator() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Jane Q. Citizen"
-              className="mt-2 w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-green-600 focus:outline-none"
+              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="lg-state" className="text-sm font-semibold text-stone-700">
+            <label htmlFor="lg-state" className="text-sm font-semibold text-slate-700">
               Your state
             </label>
             <select
               id="lg-state"
               value={state}
               onChange={(e) => setState(e.target.value)}
-              className="mt-2 w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 focus:border-green-600 focus:outline-none"
+              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"
             >
               <option value="">Select a state…</option>
               {US_STATES.map((s) => (
@@ -121,19 +121,19 @@ export function LetterGenerator() {
             </select>
           </div>
           <div>
-            <span className="text-sm font-semibold text-stone-700">Your ask</span>
+            <span className="text-sm font-semibold text-slate-700">Your ask</span>
             <div className="mt-2 space-y-2">
               {TOPICS.map((t) => (
                 <label
                   key={t.id}
-                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-stone-700 has-[:checked]:border-green-500 has-[:checked]:bg-green-50"
+                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50"
                 >
                   <input
                     type="radio"
                     name="lg-topic"
                     checked={topic === t.id}
                     onChange={() => setTopic(t.id)}
-                    className="accent-green-700"
+                    className="accent-blue-800"
                   />
                   {t.label}
                 </label>
@@ -143,7 +143,7 @@ export function LetterGenerator() {
           <button
             type="button"
             onClick={copy}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-green-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-800"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-900"
           >
             {copied ? (
               <>
@@ -155,7 +155,7 @@ export function LetterGenerator() {
               </>
             )}
           </button>
-          <p className="flex items-start gap-2 text-xs text-stone-500">
+          <p className="flex items-start gap-2 text-xs text-slate-500">
             <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             Mockup generator — paste into your representative&rsquo;s contact
             form or constituent mail portal.
@@ -167,7 +167,7 @@ export function LetterGenerator() {
             readOnly
             value={letter}
             aria-label="Generated letter"
-            className="h-[480px] w-full resize-none rounded-xl border border-stone-200 bg-cream p-5 font-serif text-sm leading-relaxed text-stone-800 focus:outline-none"
+            className="h-[480px] w-full resize-none rounded-xl border border-slate-200 bg-paper p-5 font-serif text-sm leading-relaxed text-slate-800 focus:outline-none"
           />
         </div>
       </div>

@@ -23,7 +23,7 @@ export function GrowthShareVisual({ className }: { className?: string }) {
         className="h-auto w-full"
       >
         {/* baseline */}
-        <line x1="16" y1={baselineY} x2="416" y2={baselineY} stroke="#d6d3d1" strokeWidth="2" />
+        <line x1="16" y1={baselineY} x2="416" y2={baselineY} stroke="#cbd5e1" strokeWidth="2" />
 
         {bars.map((b, i) => {
           const x = xs[i];
@@ -33,19 +33,19 @@ export function GrowthShareVisual({ className }: { className?: string }) {
           return (
             <g key={b.year}>
               {/* what you already own — never touched */}
-              <rect x={x} y={baseY} width={barWidth} height={b.base} fill="#bbf7d0" />
+              <rect x={x} y={baseY} width={barWidth} height={b.base} fill="#86b6ef" />
               {/* your 60% of new growth */}
-              <rect x={x} y={ownerY} width={barWidth} height={b.owner} fill="#4ade80" />
+              <rect x={x} y={ownerY} width={barWidth} height={b.owner} fill="#2a78d6" />
               {/* the country's 40% of new growth */}
               <path
                 d={`M${x},${ownerY} V${trustY + 8} a8,8 0 0 1 8,-8 H${x + barWidth - 8} a8,8 0 0 1 8,8 V${ownerY} Z`}
-                fill="#166534"
+                fill="#104281"
               />
               <text
                 x={x + barWidth / 2}
                 y={baselineY + 22}
                 textAnchor="middle"
-                className="fill-stone-500 font-sans text-[13px] font-semibold"
+                className="fill-slate-500 font-sans text-[13px] font-semibold"
               >
                 {b.year}
               </text>
@@ -54,13 +54,13 @@ export function GrowthShareVisual({ className }: { className?: string }) {
         })}
 
         {/* callout pointing at the Year 3 country share */}
-        <text x="16" y="30" textAnchor="start" className="fill-green-900 font-sans text-[12px] font-bold">
+        <text x="16" y="30" textAnchor="start" className="fill-blue-950 font-sans text-[12px] font-bold">
           The country&rsquo;s share:
         </text>
-        <text x="16" y="46" textAnchor="start" className="fill-stone-500 font-sans text-[11px]">
+        <text x="16" y="46" textAnchor="start" className="fill-slate-500 font-sans text-[11px]">
           40% of new growth only,
         </text>
-        <text x="16" y="60" textAnchor="start" className="fill-stone-500 font-sans text-[11px]">
+        <text x="16" y="60" textAnchor="start" className="fill-slate-500 font-sans text-[11px]">
           paid in stock — never cash
         </text>
         <line
@@ -68,21 +68,21 @@ export function GrowthShareVisual({ className }: { className?: string }) {
           y1="52"
           x2={xs[2] + barWidth / 2 - 6}
           y2={baselineY - bars[2].base - bars[2].owner - bars[2].trust / 2}
-          stroke="#16a34a"
+          stroke="#1c5cab"
           strokeWidth="1.5"
           strokeDasharray="3 3"
         />
       </svg>
 
-      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-stone-600">
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-600">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-sm bg-[#bbf7d0]" /> What you already own — never touched
+          <span className="h-3 w-3 rounded-sm bg-[#86b6ef]" /> What you already own — never touched
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-sm bg-[#4ade80]" /> Your 60% of new growth
+          <span className="h-3 w-3 rounded-sm bg-[#2a78d6]" /> Your 60% of new growth
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-sm bg-[#166534]" /> The country&rsquo;s 40%
+          <span className="h-3 w-3 rounded-sm bg-[#104281]" /> The country&rsquo;s 40%
         </span>
       </div>
     </div>

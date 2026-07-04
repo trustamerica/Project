@@ -19,13 +19,13 @@ export default function PolicyPage() {
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="mx-auto max-w-3xl text-center">
-        <span className="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">
+        <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
           The Plan
         </span>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl">
-          Here&rsquo;s the Deal, <span className="text-green-800">in Plain English</span>
+        <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          Here&rsquo;s the Deal, <span className="text-blue-900">in Plain English</span>
         </h1>
-        <p className="mt-5 text-lg leading-relaxed text-stone-600">
+        <p className="mt-5 text-lg leading-relaxed text-slate-600">
           Two big ideas: stop taxing work, and let competition — not
           bureaucracy — make health care affordable. Start with the questions
           below, and dig as deep as you like. The full technical blueprints are
@@ -35,9 +35,9 @@ export default function PolicyPage() {
         {/* Jump chips */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           {[
-            { href: "#money", label: "Money & taxes", icon: Landmark, style: "border-green-300 bg-green-50 text-green-900 hover:border-green-400" },
-            { href: "#health", label: "Health care", icon: HeartPulse, style: "border-sky-300 bg-sky-50 text-sky-900 hover:border-sky-400" },
-            { href: "#library", label: "The full blueprints", icon: BookOpen, style: "border-stone-300 bg-white text-stone-700 hover:border-stone-400" },
+            { href: "#money", label: "Money & taxes", icon: Landmark, style: "border-blue-300 bg-blue-50 text-blue-950 hover:border-blue-400" },
+            { href: "#health", label: "Health care", icon: HeartPulse, style: "border-red-300 bg-red-50 text-red-900 hover:border-red-400" },
+            { href: "#library", label: "The full blueprints", icon: BookOpen, style: "border-slate-300 bg-white text-slate-700 hover:border-slate-400" },
           ].map((chip) => (
             <a
               key={chip.href}
@@ -100,30 +100,30 @@ function PlanSection({
   const faqs = PLAN_FAQS[pillar];
 
   return (
-    <section id={id} className="mt-20 scroll-mt-24 border-t border-stone-200 pt-16">
+    <section id={id} className="mt-20 scroll-mt-24 border-t border-slate-200 pt-16">
       <div className="grid gap-12 lg:grid-cols-2">
         {/* Story + visual */}
         <div>
           <span
             className={cn(
               "text-xs font-bold uppercase tracking-[0.2em]",
-              isAst ? "text-green-800" : "text-sky-800"
+              isAst ? "text-blue-900" : "text-red-800"
             )}
           >
             {kicker}
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-stone-900">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
             {title}
           </h2>
-          <p className="mt-4 leading-relaxed text-stone-600">{intro}</p>
+          <p className="mt-4 leading-relaxed text-slate-600">{intro}</p>
           <div
             className={cn(
               "mt-8 rounded-2xl border bg-white p-6 shadow-sm",
-              isAst ? "border-green-200" : "border-sky-200"
+              isAst ? "border-blue-200" : "border-red-200"
             )}
           >
             {visual}
-            <p className="mt-4 border-t border-stone-100 pt-3 text-center text-xs text-stone-500">
+            <p className="mt-4 border-t border-slate-100 pt-3 text-center text-xs text-slate-500">
               {visualCaption}
             </p>
           </div>
@@ -131,7 +131,7 @@ function PlanSection({
 
         {/* The questions everyone asks */}
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-stone-500">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">
             The questions everyone asks
           </h3>
           <div className="mt-4 space-y-3">
@@ -151,7 +151,7 @@ function FaqItem({ faq, pillar }: { faq: PlanFaq; pillar: Pillar }) {
     <Disclosure title={faq.q}>
       <p>{faq.a}</p>
       {faq.more && (
-        <p className="mt-3 rounded-lg bg-stone-50 p-3.5 text-[13px] leading-relaxed text-stone-600">
+        <p className="mt-3 rounded-lg bg-slate-50 p-3.5 text-[13px] leading-relaxed text-slate-600">
           {faq.more}
         </p>
       )}
@@ -161,8 +161,8 @@ function FaqItem({ faq, pillar }: { faq: PlanFaq; pillar: Pillar }) {
           className={cn(
             "mt-3.5 inline-flex items-center gap-1.5 text-sm font-semibold",
             isAst
-              ? "text-green-800 hover:text-green-900"
-              : "text-sky-800 hover:text-sky-900"
+              ? "text-blue-900 hover:text-blue-950"
+              : "text-red-800 hover:text-red-900"
           )}
         >
           {faq.link.label} <ArrowRight className="h-4 w-4" />
@@ -187,15 +187,15 @@ function BlueprintLibrary() {
   ];
 
   return (
-    <section id="library" className="mt-20 scroll-mt-24 border-t border-stone-200 pt-16">
+    <section id="library" className="mt-20 scroll-mt-24 border-t border-slate-200 pt-16">
       <div className="max-w-2xl">
-        <span className="text-xs font-bold uppercase tracking-[0.2em] text-stone-500">
+        <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
           For the Detail-Lovers
         </span>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight text-stone-900">
+        <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
           The Full Blueprints
         </h2>
-        <p className="mt-4 text-stone-600">
+        <p className="mt-4 text-slate-600">
           Every proposal, written down where anyone can read it — thresholds,
           formulas, edge cases and all. No surprises, nothing hidden.
         </p>
@@ -210,35 +210,35 @@ function BlueprintLibrary() {
               <h3
                 className={cn(
                   "text-sm font-bold uppercase tracking-wider",
-                  isAst ? "text-green-800" : "text-sky-800"
+                  isAst ? "text-blue-900" : "text-red-800"
                 )}
               >
                 {group.name}
               </h3>
-              <p className="mt-1 text-xs text-stone-500">{group.blurb}</p>
-              <ul className="mt-4 divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+              <p className="mt-1 text-xs text-slate-500">{group.blurb}</p>
+              <ul className="mt-4 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 {items.map((p) => (
                   <li key={p.slug}>
                     <Link
                       href={`/policy/${p.slug}`}
                       className={cn(
                         "group flex items-center gap-4 px-5 py-4 transition-colors",
-                        isAst ? "hover:bg-green-50/60" : "hover:bg-sky-50/60"
+                        isAst ? "hover:bg-blue-50/60" : "hover:bg-red-50/60"
                       )}
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-bold text-stone-900">{p.title}</span>
+                          <span className="font-bold text-slate-900">{p.title}</span>
                           <StatusBadge status={p.status} />
                         </div>
-                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-stone-500">
+                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500">
                           {p.plain.headline}
                         </p>
                       </div>
                       <ArrowRight
                         className={cn(
-                          "h-4 w-4 shrink-0 text-stone-300 transition-all group-hover:translate-x-0.5",
-                          isAst ? "group-hover:text-green-700" : "group-hover:text-sky-700"
+                          "h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5",
+                          isAst ? "group-hover:text-blue-800" : "group-hover:text-red-700"
                         )}
                       />
                     </Link>

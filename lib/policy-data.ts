@@ -1103,11 +1103,9 @@ export const FISCAL = {
 
 export const IMPACT_TRACKER = {
   dividend: {
-    // $1.0T/year distributed → dollars per second
-    perSecond: 1_000_000_000_000 / (365 * 24 * 60 * 60),
-    // mock starting point: ~2.4 years of program operation
-    baseAmount: 2_400_000_000_000,
-    label: "Total Sales Tax Rebated to Households",
+    // Projected once the rebate is live — the plan is not yet enacted
+    annualB: 1_000, // $B a year
+    label: "Sales Tax Rebated to Households",
     sublabel: "The tax on life's necessities, returned in advance — your own money back, no means-testing",
   },
   healthSavings: {

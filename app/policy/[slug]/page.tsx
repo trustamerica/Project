@@ -41,8 +41,8 @@ export default async function ProposalPage({
   if (!proposal) notFound();
 
   const isAst = proposal.pillar === "AST";
-  const accentText = isAst ? "text-green-800" : "text-sky-800";
-  const accentIcon = isAst ? "text-green-700" : "text-sky-700";
+  const accentText = isAst ? "text-blue-900" : "text-red-800";
+  const accentIcon = isAst ? "text-blue-800" : "text-red-700";
   const related = PROPOSALS.filter(
     (p) => p.pillar === proposal.pillar && p.slug !== proposal.slug
   ).slice(0, 3);
@@ -51,7 +51,7 @@ export default async function ProposalPage({
     <article className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
       <Link
         href="/policy"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-500 hover:text-stone-900"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-slate-900"
       >
         <ArrowLeft className="h-4 w-4" /> Back to the Plan
       </Link>
@@ -66,13 +66,13 @@ export default async function ProposalPage({
           <span
             className={cn(
               "flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl",
-              isAst ? "bg-green-100" : "bg-sky-100"
+              isAst ? "bg-blue-100" : "bg-red-100"
             )}
           >
             <PolicyIcon name={proposal.icon} className={cn("h-7 w-7", accentIcon)} />
           </span>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               {proposal.title}
             </h1>
             <p className={cn("mt-2 text-base font-semibold", accentText)}>
@@ -87,10 +87,10 @@ export default async function ProposalPage({
         <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-amber-800">
           <MessageCircleHeart className="h-4 w-4" /> In Plain English
         </span>
-        <h2 className="mt-3 text-xl font-bold leading-snug text-stone-900 sm:text-2xl">
+        <h2 className="mt-3 text-xl font-bold leading-snug text-slate-900 sm:text-2xl">
           {proposal.plain.headline}
         </h2>
-        <p className="mt-4 leading-relaxed text-stone-700">{proposal.plain.body}</p>
+        <p className="mt-4 leading-relaxed text-slate-700">{proposal.plain.body}</p>
       </section>
 
       {/* Problem vs Clean Slate — the story */}
@@ -99,10 +99,10 @@ export default async function ProposalPage({
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-rose-800">
             <AlertTriangle className="h-4 w-4" /> The Problem Today
           </span>
-          <h2 className="mt-4 text-lg font-bold text-stone-900">
+          <h2 className="mt-4 text-lg font-bold text-slate-900">
             {proposal.problem.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-stone-600">
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
             {proposal.problem.body}
           </p>
         </section>
@@ -110,7 +110,7 @@ export default async function ProposalPage({
         <section
           className={cn(
             "rounded-2xl border p-7",
-            isAst ? "border-green-200 bg-green-50/70" : "border-sky-200 bg-sky-50/70"
+            isAst ? "border-blue-200 bg-blue-50/70" : "border-red-200 bg-red-50/70"
           )}
         >
           <span
@@ -121,10 +121,10 @@ export default async function ProposalPage({
           >
             <Sparkles className="h-4 w-4" /> The Fix
           </span>
-          <h2 className="mt-4 text-lg font-bold text-stone-900">
+          <h2 className="mt-4 text-lg font-bold text-slate-900">
             {proposal.cleanSlate.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-stone-600">
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
             {proposal.cleanSlate.body}
           </p>
         </section>
@@ -132,7 +132,7 @@ export default async function ProposalPage({
 
       {/* Everything deeper lives behind expanders */}
       <section className="mt-12">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-stone-500">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">
           Want to dig deeper?
         </h2>
         <div className="mt-4 space-y-3">
@@ -142,16 +142,16 @@ export default async function ProposalPage({
               {proposal.keyFacts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="rounded-lg border border-stone-200 bg-stone-50/60 p-4"
+                  className="rounded-lg border border-slate-200 bg-slate-50/60 p-4"
                 >
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     {fact.label}
                   </p>
                   <p className={cn("mt-1.5 font-serif text-lg font-bold tracking-tight", accentText)}>
                     {fact.value}
                   </p>
                   {fact.detail && (
-                    <p className="mt-1 text-xs leading-relaxed text-stone-500">
+                    <p className="mt-1 text-xs leading-relaxed text-slate-500">
                       {fact.detail}
                     </p>
                   )}
@@ -189,7 +189,7 @@ export default async function ProposalPage({
                 <ul className="mt-4 space-y-3">
                   {section.bullets.map((b) => (
                     <li key={b.title}>
-                      <span className="font-bold text-stone-900">{b.title}:</span>{" "}
+                      <span className="font-bold text-slate-900">{b.title}:</span>{" "}
                       {b.text}
                     </li>
                   ))}
@@ -207,28 +207,28 @@ export default async function ProposalPage({
 
       {/* Related blueprints — compact rows, not tiles */}
       {related.length > 0 && (
-        <section className="mt-14 border-t border-stone-200 pt-10">
-          <h2 className="text-lg font-bold text-stone-900">
+        <section className="mt-14 border-t border-slate-200 pt-10">
+          <h2 className="text-lg font-bold text-slate-900">
             More from the {isAst ? "Shareholder" : "Healthcare"} Trust
           </h2>
-          <ul className="mt-5 divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+          <ul className="mt-5 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             {related.map((p) => (
               <li key={p.slug}>
                 <Link
                   href={`/policy/${p.slug}`}
                   className={cn(
                     "group flex items-center gap-4 px-5 py-4 transition-colors",
-                    isAst ? "hover:bg-green-50/60" : "hover:bg-sky-50/60"
+                    isAst ? "hover:bg-blue-50/60" : "hover:bg-red-50/60"
                   )}
                 >
                   <PolicyIcon name={p.icon} className={cn("h-5 w-5 shrink-0", accentIcon)} />
                   <div className="min-w-0 flex-1">
-                    <span className="font-bold text-stone-900">{p.title}</span>
-                    <p className="mt-0.5 line-clamp-1 text-xs text-stone-500">
+                    <span className="font-bold text-slate-900">{p.title}</span>
+                    <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">
                       {p.plain.headline}
                     </p>
                   </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-stone-300 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </li>
             ))}

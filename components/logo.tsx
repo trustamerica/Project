@@ -6,7 +6,7 @@
  * foundation (paychecks kept, the debt falling, every promise honored).
  *
  * Drawn with `currentColor`, so it inherits text color exactly like a lucide
- * icon — drop it into the green badge with `text-cream` and it just works.
+ * icon — drop it into the navy badge with `text-paper` and it just works.
  */
 export function BrandMark({ className }: { className?: string }) {
   return (

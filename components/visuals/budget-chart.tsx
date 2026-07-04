@@ -18,29 +18,29 @@ function fmt(amountB: number): string {
 const ROW_STYLE: Record<string, { caption: string; bar: string; text?: string }> = {
   Revenue: {
     caption: "What the two trusts bring in each year",
-    bar: "bg-green-600",
+    bar: "bg-[#256abf]",
   },
   "Legacy Costs": {
     caption: "Defense, interest on the debt, roads & bridges",
-    bar: "bg-stone-400",
+    bar: "bg-slate-400",
   },
   "AHT Costs": {
     caption: "Private family doctors + insurance vouchers",
-    bar: "bg-sky-500",
+    bar: "bg-[#b04a49]",
   },
   "Citizen's Dividend": {
     caption: "Sales-tax rebate to every household",
-    bar: "bg-amber-500",
+    bar: "bg-[#c98500]",
   },
   "Net Balance": {
     caption: "Left over at the end of the year",
-    bar: "bg-green-700",
-    text: "text-green-800",
+    bar: "bg-[#184f95]",
+    text: "text-blue-900",
   },
 };
 
 /**
- * The national budget as an animated receipt: one big green bar of revenue,
+ * The national budget as an animated receipt: one big navy bar of revenue,
  * three bars of spending, and the surplus left at the bottom.
  */
 export function BudgetChart() {
@@ -51,35 +51,35 @@ export function BudgetChart() {
   const max = Math.max(...rows.map((r) => Math.abs(r.amount)));
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
       <div className="space-y-5">
         {rows.map((row, i) => {
           const style = ROW_STYLE[row.category];
           const isNet = row.category === "Net Balance";
           const pct = (Math.abs(row.amount) / max) * 100;
           return (
-            <div key={row.category} className={cn(isNet && "border-t border-dashed border-stone-300 pt-5")}>
+            <div key={row.category} className={cn(isNet && "border-t border-dashed border-slate-300 pt-5")}>
               <div className="flex items-baseline justify-between gap-3">
                 <div>
-                  <span className={cn("text-sm font-bold text-stone-800", style?.text)}>
+                  <span className={cn("text-sm font-bold text-slate-800", style?.text)}>
                     {isNet ? "Money left over" : row.category === "Revenue" ? "Money coming in" : row.category}
                   </span>
-                  <span className="ml-2 hidden text-xs text-stone-500 sm:inline">
+                  <span className="ml-2 hidden text-xs text-slate-500 sm:inline">
                     {style?.caption}
                   </span>
                 </div>
                 <span
                   className={cn(
                     "font-serif text-base font-bold tabular-nums",
-                    row.amount >= 0 ? "text-green-700" : "text-stone-500",
-                    isNet && "text-lg text-green-800"
+                    row.amount >= 0 ? "text-blue-800" : "text-slate-500",
+                    isNet && "text-lg text-blue-900"
                   )}
                 >
                   {fmt(row.amount)}
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-stone-500 sm:hidden">{style?.caption}</p>
-              <div className="mt-2 h-4 w-full overflow-hidden rounded-full bg-stone-100">
+              <p className="mt-0.5 text-xs text-slate-500 sm:hidden">{style?.caption}</p>
+              <div className="mt-2 h-4 w-full overflow-hidden rounded-full bg-slate-100">
                 <div
                   className={cn(
                     "h-full rounded-full transition-all duration-1000 ease-out",
@@ -95,7 +95,7 @@ export function BudgetChart() {
           );
         })}
       </div>
-      <p className="mt-6 text-xs leading-relaxed text-stone-500">
+      <p className="mt-6 text-xs leading-relaxed text-slate-500">
         Projected annual figures from the published AST/AHT Financial
         Reconciliation. The plan pays for the rebate, the doctors, and every
         promise the government already keeps — and still ends the year in
